@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Receiving Department Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <img class="brand-logo" src="assets/house-hasson-logo.png" alt="House-Hasson Hardware logo">
+        </div>
+        <div class="title-block">
+          <h1>Receiving Department</h1>
+          <div class="scope-row">
+            <span>Warehouse: <strong id="warehouseLabel">All</strong></span>
+            <span>Zone: <strong id="zoneLabel">Receiving</strong></span>
+            <span id="freshnessLabel">Data refreshed --</span>
+          </div>
+        </div>
+        <div class="clock-block">
+          <strong id="timeLabel">10:24 AM</strong>
+          <span>Live Operations</span>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Receiving summary">
+        <article class="kpi-card blue">
+          <span>Trucks Scheduled</span>
+          <strong id="trucksScheduled">0</strong>
+          <small>today</small>
+        </article>
+        <article class="kpi-card teal">
+          <span>Trucks Arrived</span>
+          <strong id="trucksArrived">0</strong>
+          <small>checked in</small>
+        </article>
+        <article class="kpi-card green">
+          <span>Dock Doors Active</span>
+          <strong id="activeDoors">0</strong>
+          <small id="dockUtilization">0% utilization</small>
+        </article>
+        <article class="kpi-card gold">
+          <span>Pallets Received</span>
+          <strong id="palletsReceived">0</strong>
+          <small>shift total</small>
+        </article>
+        <article class="kpi-card orange">
+          <span>Avg Unload Time</span>
+          <strong id="avgUnloadTime">--</strong>
+          <small>per trailer</small>
+        </article>
+        <article class="kpi-card green">
+          <span>Receiving Accuracy</span>
+          <strong id="receivingAccuracy">--</strong>
+          <small>quality guardrail</small>
+        </article>
+      </section>
+
+      <section class="operations-grid">
+        <article class="panel queue-panel">
+          <header>
+            <h2>Inbound Queue</h2>
+            <span>carrier / vendor / ETA</span>
+          </header>
+          <div id="inboundQueue" class="queue-list"></div>
+        </article>
+
+        <article class="panel dock-panel">
+          <header>
+            <h2>Dock Door Status</h2>
+            <span>active receiving lanes</span>
+          </header>
+          <div id="dockDoors" class="dock-grid"></div>
+        </article>
+
+        <article class="panel progress-panel">
+          <header>
+            <h2>Receiving Progress</h2>
+            <span>PO / vendor / pallets</span>
+          </header>
+          <div id="poProgress" class="progress-list"></div>
+        </article>
+
+        <article class="panel exception-panel">
+          <header>
+            <h2>Exceptions &amp; Holds</h2>
+            <span id="criticalCount">0 urgent</span>
+          </header>
+          <div id="exceptionsList" class="exceptions-list"></div>
+        </article>
+
+        <article class="panel teams-panel">
+          <header>
+            <h2>Top Receiving Teams</h2>
+            <span>pallets / accuracy</span>
+          </header>
+          <div id="teamsList" class="teams-list"></div>
+        </article>
+
+        <article class="panel safety-panel">
+          <header>
+            <h2>Safety / Quality</h2>
+            <span>guardrails</span>
+          </header>
+          <div class="guardrail">
+            <strong>No dock incidents</strong>
+            <span>Keep staged freight inside marked lanes.</span>
+          </div>
+          <div class="guardrail">
+            <strong id="completedPoCount">0 POs complete</strong>
+            <span>Verify counts before closeout.</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="reference-panel">
+        <details>
+          <summary>Interface Reference Image</summary>
+          <img src="assets/receiving-interface-reference.png" alt="Generated receiving dashboard interface reference">
+        </details>
+      </section>
+    </main>
+
+    <button id="helpBtn" class="help-button" type="button" aria-haspopup="dialog">?</button>
+    <div id="helpBackdrop" class="help-backdrop" hidden></div>
+    <section id="helpTour" class="help-tour" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+      <button id="helpCloseBtn" class="help-close" type="button" aria-label="Close help">x</button>
+      <div id="helpEyebrow" class="help-eyebrow">Step 1</div>
+      <h2 id="helpTitle">Guided Help</h2>
+      <p id="helpBody">Help text appears here.</p>
+      <div class="help-footer">
+        <button id="helpPrevBtn" class="help-nav" type="button">Back</button>
+        <div id="helpDots" class="help-dots" aria-label="Help progress"></div>
+        <button id="helpNextBtn" class="help-nav primary" type="button">Next</button>
+      </div>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
