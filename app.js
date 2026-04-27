@@ -1,9 +1,14 @@
 import {
   getCriticalExceptions,
   getDockUtilization,
+  getNextSnapshotIndex,
   getReceivingTotals,
-  receivingSnapshot
+  getSnapshotAtIndex,
+  receivingSnapshots
 } from "./src/dashboard-data.js";
+
+const PLAYBACK_INTERVAL_MS = 3200;
+let currentSnapshotIndex = 0;
 
 const els = {
   warehouseLabel: document.getElementById("warehouseLabel"),
@@ -105,7 +110,7 @@ function renderDashboard(snapshot) {
 
   els.warehouseLabel.textContent = snapshot.warehouse;
   els.zoneLabel.textContent = snapshot.zone;
-  els.freshnessLabel.textContent = `Data refreshed ${snapshot.refreshedAt}`;
+  els.freshnessLabel.textContent = `Data refreshed ${snapshot.refreshedAt} / Day sample ${currentSnapshotIndex + 1} of ${receivingSnapshots.length}`;
   els.timeLabel.textContent = snapshot.refreshedAt;
   els.trucksScheduled.textContent = snapshot.kpis.trucksScheduled;
   els.trucksArrived.textContent = snapshot.kpis.trucksArrived;
@@ -123,4 +128,13 @@ function renderDashboard(snapshot) {
   renderTeams(snapshot.teams);
 }
 
-renderDashboard(receivingSnapshot);
+function showSnapshot(index) {
+  currentSnapshotIndex = index;
+  renderDashboard(getSnapshotAtIndex(receivingSnapshots, currentSnapshotIndex));
+}
+
+showSnapshot(currentSnapshotIndex);
+
+setInterval(() => {
+  showSnapshot(getNextSnapshotIndex(currentSnapshotIndex, receivingSnapshots.length));
+}, PLAYBACK_INTERVAL_MS);
