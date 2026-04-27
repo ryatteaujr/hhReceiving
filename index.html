@@ -125,6 +125,20 @@
       </section>
     </main>
 
+    <button id="helpBtn" class="help-button" type="button" aria-haspopup="dialog">?</button>
+    <div id="helpBackdrop" class="help-backdrop" hidden></div>
+    <section id="helpTour" class="help-tour" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+      <button id="helpCloseBtn" class="help-close" type="button" aria-label="Close help">x</button>
+      <div id="helpEyebrow" class="help-eyebrow">Step 1</div>
+      <h2 id="helpTitle">Guided Help</h2>
+      <p id="helpBody">Help text appears here.</p>
+      <div class="help-footer">
+        <button id="helpPrevBtn" class="help-nav" type="button">Back</button>
+        <div id="helpDots" class="help-dots" aria-label="Help progress"></div>
+        <button id="helpNextBtn" class="help-nav primary" type="button">Next</button>
+      </div>
+    </section>
+
     <script type="module" src="app.js"></script>
   </body>
 </html>

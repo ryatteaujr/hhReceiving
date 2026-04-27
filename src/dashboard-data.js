@@ -230,6 +230,44 @@ export const receivingSnapshots = [
 
 export const receivingSnapshot = receivingSnapshots[2];
 
+export const helpSteps = [
+  {
+    target: ".kpi-grid",
+    title: "Receiving Summary",
+    body: "Top cards show today's inbound volume, active dock usage, received pallets, unload pace, and receiving accuracy."
+  },
+  {
+    target: ".queue-panel",
+    title: "Inbound Queue",
+    body: "This panel shows the next trailers and POs by carrier, vendor, status, and expected arrival time."
+  },
+  {
+    target: ".dock-panel",
+    title: "Dock Door Status",
+    body: "Each door shows whether it is active, open, or closed, plus the carrier, PO, and unload progress."
+  },
+  {
+    target: ".progress-panel",
+    title: "Receiving Progress",
+    body: "Open POs show received pallets versus expected pallets, making delayed or nearly complete receipts easy to spot."
+  },
+  {
+    target: ".exception-panel",
+    title: "Exceptions & Holds",
+    body: "Urgent and warning items call out paperwork, count, temperature, or staging problems that need supervisor attention."
+  },
+  {
+    target: ".teams-panel",
+    title: "Top Receiving Teams",
+    body: "Team rows compare receiving throughput and accuracy so leaders can balance speed with quality."
+  },
+  {
+    target: ".safety-panel",
+    title: "Safety / Quality",
+    body: "Guardrails keep operational safety, dock discipline, and closeout checks visible beside productivity."
+  }
+];
+
 export function getReceivingTotals(snapshot) {
   return {
     palletsReceived: snapshot.purchaseOrders.reduce((sum, po) => sum + po.palletsReceived, 0),
@@ -258,4 +296,9 @@ export function getSnapshotAtIndex(snapshots, index) {
 
 export function getNextSnapshotIndex(currentIndex, snapshotCount) {
   return (currentIndex + 1) % snapshotCount;
+}
+
+export function getHelpStepAtIndex(steps, index) {
+  const normalizedIndex = ((index % steps.length) + steps.length) % steps.length;
+  return steps[normalizedIndex];
 }

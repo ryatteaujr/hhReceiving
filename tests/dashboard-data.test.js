@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   getCriticalExceptions,
   getDockUtilization,
+  getHelpStepAtIndex,
   getSnapshotAtIndex,
   getNextSnapshotIndex,
   getReceivingTotals
@@ -67,4 +68,15 @@ test("getSnapshotAtIndex wraps a whole-day timeline forward and backward", () =>
 test("getNextSnapshotIndex advances through the day and loops to the start", () => {
   assert.equal(getNextSnapshotIndex(0, 6), 1);
   assert.equal(getNextSnapshotIndex(5, 6), 0);
+});
+
+test("getHelpStepAtIndex wraps guided help steps", () => {
+  const steps = [
+    { title: "Overview" },
+    { title: "Dock Doors" },
+    { title: "Exceptions" }
+  ];
+
+  assert.equal(getHelpStepAtIndex(steps, 3).title, "Overview");
+  assert.equal(getHelpStepAtIndex(steps, -1).title, "Exceptions");
 });

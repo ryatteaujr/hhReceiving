@@ -52,8 +52,27 @@ test("dashboard fits a 1920 by 768 wallboard viewport without page scrolling", a
 
     assert.equal(dimensions.scrollHeight, dimensions.clientHeight);
     assert.equal(dimensions.scrollWidth, dimensions.clientWidth);
+
+    await page.click("#helpBtn");
+    await assertHelpDoesNotScrollPage(page);
   } finally {
     await browser.close();
     await server.stop();
   }
 });
+
+async function assertHelpDoesNotScrollPage(page) {
+  await page.locator("#helpTour").waitFor({ state: "visible" });
+
+  const helpState = await page.evaluate(() => ({
+    title: document.querySelector("#helpTitle")?.textContent,
+    clientHeight: document.documentElement.clientHeight,
+    clientWidth: document.documentElement.clientWidth,
+    scrollHeight: document.documentElement.scrollHeight,
+    scrollWidth: document.documentElement.scrollWidth
+  }));
+
+  assert.equal(helpState.title, "Receiving Summary");
+  assert.equal(helpState.scrollHeight, helpState.clientHeight);
+  assert.equal(helpState.scrollWidth, helpState.clientWidth);
+}
