@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.js",
+    "test": "node --test tests/dashboard-data.test.js",
+    "test:layout": "npm run build && node --test tests/layout.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.59.1"
   }
 }

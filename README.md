@@ -6,6 +6,14 @@ Open `index.html` in a browser, or run a local static server from this folder.
 
 The visual direction comes from `assets/receiving-interface-reference.png`.
 
+## Build And Run
+
+```powershell
+npm test
+npm run build
+python -m http.server 8087 --directory dist
+```
+
 ## Production Direction
 
 This prototype should follow the same production path as the picker dashboard:
